@@ -1,0 +1,37 @@
+@model IEnumerable<MyMvcApp.Models.ToDoItem>
+
+@{
+    ViewData["Title"] = "ToDo List";
+}
+
+<h1>ToDo List</h1>
+
+<p>
+    <a class="btn btn-primary" href="/ToDo/Create">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Created</th>
+            <th>Done</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.CreatedAt.ToLocalTime().ToString("g")</td>
+            <td>@(item.IsDone ? "Yes" : "No")</td>
+            <td>
+                <a class="btn btn-sm btn-info" href="/ToDo/Details/@item.Id">Details</a>
+                <a class="btn btn-sm btn-warning" href="/ToDo/Edit/@item.Id">Edit</a>
+                <a class="btn btn-sm btn-danger" href="/ToDo/Delete/@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
